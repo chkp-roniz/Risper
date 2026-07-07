@@ -204,7 +204,12 @@ final class ASRServerManager {
             "--host", host,
             "--port", "\(port)",
             "--model", modelURL.path,
-            "--language", "he"
+            // Startup default only. ASRClient always sends an explicit
+            // "language" field on every /inference request
+            // (Hebrew/English/auto per DictationLanguage), which overrides
+            // this. Do not hardcode Hebrew here — that previously made the
+            // server default inconsistent with a multi-language app.
+            "--language", "auto"
         ]
 
         if let nullDevice = FileHandle(forWritingAtPath: "/dev/null") {

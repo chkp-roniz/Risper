@@ -11,11 +11,22 @@ let package = Package(
         .executable(name: "Risper", targets: ["Risper"])
     ],
     targets: [
-        .executableTarget(
-            name: "Risper",
+        .target(
+            name: "RisperTranscription",
             swiftSettings: [
                 .swiftLanguageMode(.v5)
             ]
+        ),
+        .executableTarget(
+            name: "Risper",
+            dependencies: ["RisperTranscription"],
+            swiftSettings: [
+                .swiftLanguageMode(.v5)
+            ]
+        ),
+        .testTarget(
+            name: "RisperTests",
+            dependencies: ["RisperTranscription"]
         )
     ]
 )

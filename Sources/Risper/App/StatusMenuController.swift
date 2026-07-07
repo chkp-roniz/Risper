@@ -1,4 +1,5 @@
 import AppKit
+import RisperTranscription
 
 struct StatusMenuSnapshot {
     let appStatus: String

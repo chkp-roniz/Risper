@@ -1,13 +1,7 @@
 import AVFoundation
 import Darwin
 import Foundation
-
-struct RecordingResult {
-    let url: URL
-    let duration: TimeInterval
-    let peakLevel: Float
-    let averageLevel: Float
-}
+import RisperTranscription
 
 enum AudioRecorderError: LocalizedError {
     case alreadyRecording

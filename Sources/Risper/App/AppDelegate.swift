@@ -2,6 +2,7 @@ import AppKit
 import ApplicationServices
 import AVFoundation
 import Foundation
+import RisperTranscription
 
 final class AppDelegate: NSObject, NSApplicationDelegate, TriggerMonitorDelegate, StatusMenuControllerDelegate {
     private lazy var statusController = StatusMenuController(delegate: self)
@@ -9,7 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, TriggerMonitorDelegate
     private lazy var functionKeyMonitor = FunctionKeyLongPressMonitor(delegate: self)
 
     private let audioRecorder = AudioRecorder()
-    private let asrClient = ASRClient()
+    private let asrClient = ASRClient(endpointURL: RisperConfiguration.asrInferenceURL)
     private let asrServerManager = ASRServerManager()
     private let textInjector = TextInjector()
     private let recordingOverlay = RecordingOverlayController()
@@ -340,6 +341,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, TriggerMonitorDelegate
 
         if case ASRClientError.emptyTranscript = error {
             return "Empty transcript"
+        }
+
+        if case ASRClientError.wrongLanguageOutput = error {
+            return "Wrong language detected"
         }
 
         return "ASR failed"

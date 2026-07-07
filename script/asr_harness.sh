@@ -103,14 +103,14 @@ start_server_if_needed() {
       --host "$RISPER_ASR_HOST" \
       --port "$RISPER_ASR_PORT" \
       --model "$RISPER_MODEL_PATH" \
-      --language he \
+      --language auto \
       > "$SERVER_LOG" 2>&1 &
   else
     "$RISPER_WHISPER_SERVER" \
       --host "$RISPER_ASR_HOST" \
       --port "$RISPER_ASR_PORT" \
       --model "$RISPER_MODEL_PATH" \
-      --language he \
+      --language auto \
       > "$SERVER_LOG" 2>&1 &
   fi
 
